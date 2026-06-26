@@ -6,12 +6,6 @@ export const register = async (req, res) => {
     try {
         const { name, email, password, role } = req.body;
 
-        // vérifier si email déjà existant
-        const existingUser = await User.findOne({ email });
-        if (existingUser)
-            return res.status(400).json({ message: "Email déjà utilisé" });
-
-        // hasher le mot de passe
         const hashedPassword = await bcrypt.hash(password, 10);
 
         const newUser = new User({
@@ -37,7 +31,6 @@ export const login = async (req, res) => {
         if (!user) {
             return res.status(404).json({ message: "user not found" });
         }
-        console.log(user);
 
         const match = await bcrypt.compare(password, user.password);
 
@@ -50,9 +43,9 @@ export const login = async (req, res) => {
                 id: user.id,
                 role: user.role,
             },
-            process.env.JWT_SECREt,
+            process.env.JWT_SECRET || "secretkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk",
             {
-                expiresIn: "1D",
+                expiresIn: "1d",
             },
         );
 

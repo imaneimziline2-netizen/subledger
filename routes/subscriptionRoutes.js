@@ -1,6 +1,5 @@
 // src/routes/subscriptionRoutes.js
 import express from "express";
-import authMiddleware from "../middleware/athMeddelwar.js";
 import {
   createSubscription,
   getSubscriptions,
@@ -9,6 +8,7 @@ import {
   deleteSubscription
 } from "../controllers/subscriptionController.js";
 import { validateSubscription } from "../validators/subscriptionValidator.js";
+import { authMiddleware } from "../middleware/athMeddelwar.js";
 
 const router = express.Router();
 

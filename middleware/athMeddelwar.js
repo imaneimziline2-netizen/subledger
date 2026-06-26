@@ -1,27 +1,38 @@
 import jwt from "jsonwebtoken";
+import User from "../models/userModel.js";
 
-const authMiddleware = (req, res, next) => {
-  // Jib token men header
-  const authHeader = req.headers.authorization;
-  if (!authHeader) {
-    return res.status(401).json({ message: "Access denied. Token manquant." });
-  }
+export const authMiddleware = (req, res, next) => {
+    // Jib token men header
+    const authHeader = req.headers.authorization;
+    if (!authHeader) {
+        return res
+            .status(401)
+            .json({ message: "Access denied Token manquant." });
+    }
 
-  const token = authHeader.split(" ")[1]; // Bearer TOKEN
+    const token = authHeader.split(" ")[1]; // Bearer TOKEN
 
-  try {
-    //  Vérifie token
-    const decoded = jwt.verify(token, process.env.JWT_SECRET);
+    try {
+      
+        const decoded = jwt.verify(token, process.env.JWT_SECRET || "secretkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk");
 
-    //  Mets user decoded f req.user pour routes
-    req.user = decoded;
+        //  Mets user decoded f req.user pour routes
+        req.user = decoded;
 
-    // passe au prochain mid'dleware ou route handler
-    next();
-
-  } catch (error) {
-    return res.status(401).json({ message: "Token invalide" });
-  }
+        
+        next();
+    } catch (error) {
+        return res.status(401).json({ message: "Token invalide" });
+    }
 };
 
-export default authMiddleware;
+  export const emaiExiste = async(req, res, next)=>{
+  const  {email} = req.body;
+  const emEx = await User.findOne({email});
+
+  if(emEx){
+      res.status(500).json({message : "email deja existe"})
+    }
+    next();
+}
+
