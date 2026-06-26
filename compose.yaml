@@ -1,0 +1,25 @@
+services:
+    server:
+        build:
+            context: .
+        environment:
+            PORT: ${PORT}
+            MONGO_URL: ${MONGO_URL}
+            JWT_SECRET: ${JWT_SECRET}
+        ports:
+            - '3000:3000'
+        volumes:
+            - .:/app
+        command: npm run start
+        depends_on:
+            - mongo
+
+    mongo:
+        image: mongo:latest
+        ports:
+            - "27017:27017"
+        volumes:
+            - mongo-data:/data/db
+
+volumes:
+    mongo-data:
